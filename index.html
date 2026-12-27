@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<meta name="description" content="MOTORSPORT WORLD - juego manager de automovilismo">
+<link rel="manifest" href="manifest.json">
+<title>MOTORSPORT WORLD</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e12;--panel:#151a21;--line:#29313b;--red:#e53935;--muted:#9ca8b5;--white:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171d26,#090b0e 55%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);background:#0d1117}
+.kicker{color:#ff625d;font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:27px;line-height:1.05;margin:6px 0 4px;font-weight:950;font-style:italic}
+.sub{font-size:12px;color:var(--muted)}
+main{padding:16px;max-width:760px;margin:auto}
+.hero{border:1px solid #3a424d;border-radius:18px;padding:18px;background:linear-gradient(120deg,#262d38,#151a22 60%,#3a1718);position:relative;overflow:hidden}
+.hero:after{content:"🏁";position:absolute;right:14px;top:22px;font-size:54px;opacity:.18}
+.hero h2{margin:0 0 5px;font-size:18px}.hero p{margin:0;color:#c3ccd5;font-size:13px;max-width:78%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat strong{font-size:18px}
+h3{font-size:14px;margin:20px 0 9px;letter-spacing:.4px}
+.panel{margin-bottom:10px}.panel p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.tag{font-size:10px;color:#ffaaa7;background:#45201f;padding:4px 7px;border-radius:99px;display:inline-block;margin-bottom:7px}
+button{width:100%;border:0;border-radius:12px;padding:13px 12px;background:var(--red);color:white;font-weight:800;font-size:14px;margin-top:10px}
+button.secondary{background:#252d37;border:1px solid #394451}
+select{width:100%;background:#0d1218;color:white;border:1px solid #3a4552;border-radius:10px;padding:12px;margin:5px 0 10px;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+footer{text-align:center;color:#778391;font-size:10px;padding:20px}
+.notice{font-size:11px;color:#e5b8b6;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="kicker">RACING MANAGEMENT SIMULATOR</div><h1>MOTORSPORT WORLD</h1><div class="sub">Tu carrera. Tus decisiones. Tu legado.</div></header>
+<main>
+<section class="hero"><h2>EMPEZÁ TU HISTORIA</h2><p>Construí tu carrera desde Argentina y avanzá temporada a temporada hasta llegar a las categorías internacionales.</p></section>
+<div class="stats">
+ <div class="stat"><small>Temporada</small><strong>2027</strong></div>
+ <div class="stat"><small>Reputación</small><strong>Novato</strong></div>
+ <div class="stat"><small>Capital ficticio</small><strong>$150 mil</strong></div>
+</div>
+<h3>PERFIL DEL PILOTO</h3>
+<section class="panel"><span class="tag">NUEVO PILOTO</span><strong>Berazategui · Buenos Aires</strong><p>Edad inicial: 15 años · Experiencia: principiante · Equipo: independiente · Sponsors: ninguno.</p></section>
+<h3>ELEGÍ TU CAMINO</h3>
+<section class="panel">
+<label for="disc">Disciplina inicial</label>
+<select id="disc"><option value="Sim Racing">Sim Racing</option><option value="Karting formativo supervisado">Karting formativo supervisado</option><option value="Escuela de fórmula">Escuela de fórmula</option><option value="Turismo zonal formativo">Turismo zonal formativo</option></select>
+<label for="goal">Objetivo profesional</label>
+<select id="goal"><option>Turismo Carretera</option><option>Fórmula 1</option><option>GT y resistencia internacional</option><option>NASCAR</option><option>Piloto profesional en varias categorías compatibles</option></select>
+<button onclick="startCareer()">INICIAR CARRERA</button>
+<div class="notice">Los equipos, ofertas y cifras de esta demo son ficticios. Las actividades reales requieren cumplir edades, licencias, reglamentos y supervisión adulta.</div>
+</section>
+<h3>MENÚ DEL MANAGER</h3>
+<div class="row">
+ <section class="panel"><strong>🏎️ Mercado</strong><p>Equipos, pilotos y butacas.</p></section>
+ <section class="panel"><strong>🤝 Sponsors</strong><p>Acuerdos y presupuesto.</p></section>
+ <section class="panel"><strong>📅 Temporada</strong><p>Calendario y objetivos.</p></section>
+ <section class="panel"><strong>🏆 Campeonatos</strong><p>Puntos y resultados.</p></section>
+</div>
+<section class="panel" id="status"><strong>Estado:</strong><p>Elegí tu disciplina y objetivo para comenzar.</p></section>
+<button class="secondary" onclick="alert('Próximamente: mercado argentino, contratos y simulación de temporadas completas.')">VER PRÓXIMAS FUNCIONES</button>
+</main>
+<footer>MOTORSPORT WORLD · DEMO 1 · Universo de simulación ficticio</footer>
+<script>
+function startCareer(){
+ const d=document.getElementById('disc').value, g=document.getElementById('goal').value;
+ document.getElementById('status').innerHTML='<strong>¡Carrera creada!</strong><p>Inicio: '+d+'<br>Objetivo: '+g+'<br>Próximo paso: explorar el mercado argentino ficticio.</p>';
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
