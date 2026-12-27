@@ -1,0 +1,9 @@
+{
+  "name": "MOTORSPORT WORLD",
+  "short_name": "Motorsport",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080c11",
+  "theme_color": "#0b1016",
+  "description": "Manager mundial de automovilismo y motociclismo"
+}
